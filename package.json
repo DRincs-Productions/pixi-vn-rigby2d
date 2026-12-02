@@ -22,11 +22,11 @@
     "check": "biome check",
     "format": "biome format --write",
     "test": "vitest",
-    "test:cdn": "npm run build && node scripts/test-pencode-local.mjs",
+    "test:cdn": "bun run build && node scripts/test-pencode-local.mjs",
     "docs": "typedoc",
-    "playground:install": "npm ci -w playground",
-    "playground:dev": "npm run build && npm run dev -w playground",
-    "playground:preview": "npm run build && npm run build -w playground && npm run preview -w playground",
+    "playground:install": "bun install --frozen-lockfile --filter playground",
+    "playground:dev": "bun run build && bun run --filter playground dev",
+    "playground:preview": "bun run build && bun run --filter playground build && bun run --filter playground preview",
     "skills:validate": "node scripts/validate-skills.mjs",
     "generate-rigby-options-schema": "node scripts/generate-rigby-options-schema.mjs && biome format --write src/ink/rigby-options-schema.generated.ts"
   },
@@ -51,7 +51,7 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.14",
+    "@biomejs/biome": "latest",
     "@drincs/pixi-vn-ink": "^1.4.2",
     "@drincs/pixi-vn-json": "^1.16.2",
     "jsdom": "^27.4.0",

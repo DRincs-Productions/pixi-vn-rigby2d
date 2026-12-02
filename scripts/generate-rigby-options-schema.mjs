@@ -14,14 +14,14 @@
  * intersections correctly, so every inherited property (`skeleton`, `atlas`, the `ContainerOptions`
  * fields, ...) comes through.
  *
- * Run via `npm run generate-rigby-options-schema`; re-run whenever `RigbyOptions` (or the
+ * Run via `bun run generate-rigby-options-schema`; re-run whenever `RigbyOptions` (or the
  * `@drincs/pixi-vn`/`@esotericsoftware/rigby-pixi-v8` types it derives from) changes.
  */
 
+import { generateJsonSchema } from "@drincs/pixi-vn-json/schema-generator";
 import { writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateJsonSchema } from "@drincs/pixi-vn-json/schema-generator";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
