@@ -1,5 +1,5 @@
 import { Rigby } from "@/components";
-import { DOMAdapter, Texture } from "pixi.js";
+import { DOMAdapter, Texture } from "@drincs/pixi-vn/pixi.js";
 
 /** A one-bone skeleton with two animations, enough to exercise the component without assets. */
 const skeleton = {
@@ -57,7 +57,7 @@ export function rigbyTestData() {
                     ? new Response(atlas)
                     : new Response(JSON.stringify(skeleton)),
         });
-        const { Assets } = await import("pixi.js");
+        const { Assets } = await import("@drincs/pixi-vn/pixi.js");
         const load = Assets.load.bind(Assets);
         Assets.load = ((input: unknown) => {
             if (typeof input === "object" && input && "src" in input)

@@ -1,6 +1,6 @@
 import { Rigby } from "@/components";
 import { RegisteredCanvasComponents } from "@drincs/pixi-vn";
-import { Texture } from "pixi.js";
+import { Texture } from "@drincs/pixi-vn/pixi.js";
 import { beforeAll, describe, expect, test } from "vitest";
 import { rigbyTestData } from "./fixtures/tiny";
 

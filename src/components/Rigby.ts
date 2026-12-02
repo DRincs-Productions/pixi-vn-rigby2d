@@ -15,17 +15,21 @@ import {
     RegisteredCanvasComponents,
     setMemoryContainer,
 } from "@drincs/pixi-vn";
-import { type SegmentOptions, timeline } from "@drincs/pixi-vn/motion";
+import {
+    type SegmentOptions,
+    type SequenceOptions,
+    timeline,
+} from "@drincs/pixi-vn/motion";
 import { type RigbyData, rigbyPixi } from "@drincs/pixi-vn-rigby2d/core";
-import type { AnimationPlaybackControlsWithThen, SequenceOptions } from "motion";
-import * as PIXI from "pixi.js";
+import type { AnimationPlaybackControlsWithThen } from "motion";
+import * as PIXI from "@drincs/pixi-vn/pixi.js";
 import type {
     ContainerChild,
     ContainerEvents,
     EventEmitter,
     ObservablePoint,
     PointData,
-} from "pixi.js";
+} from "@drincs/pixi-vn/pixi.js";
 
 const CANVAS_RIGBY_ID = "Rigby";
 

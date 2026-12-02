@@ -9,6 +9,7 @@
         "@drincs/pixi-vn-ink": "^1.4.2",
         "@drincs/pixi-vn-json": "^1.16.2",
         "jsdom": "^27.4.0",
+        "motion": "^12.38.0",
         "ts-node": "^10.9.2",
         "tsup": "^9.0.0",
         "typedoc": "^0.28.20",
@@ -23,8 +24,6 @@
         "@drincs/pixi-vn": ">=1.9.0",
         "@drincs/pixi-vn-ink": ">=1.1.6",
         "@rigby2d/pixi-js": ">=0.6.2",
-        "motion": ">=12.38.0",
-        "pixi.js": ">=8.17.0 <9",
         "zod": ">=4.4.0",
       },
       "optionalPeers": [

@@ -7,8 +7,8 @@ import type {
     CanvasBaseItemMemory,
     ListenerExtensionMemory,
 } from "@drincs/pixi-vn";
-import type { SequenceOptions } from "motion";
-import type { PointData } from "pixi.js";
+import type { SequenceOptions } from "@drincs/pixi-vn/motion";
+import type { PointData } from "@drincs/pixi-vn/pixi.js";
 
 export default interface RigbyMemory
     extends CanvasBaseItemMemory,

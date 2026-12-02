@@ -1,5 +1,5 @@
 import { CanvasPropertyUtility as PropsUtils } from "@drincs/pixi-vn";
-import type { Container } from "pixi.js";
+import type { Container } from "@drincs/pixi-vn/pixi.js";
 
 export function getSuperPivot(item: Container) {
     const pivot = PropsUtils.getSuperPoint(item.pivot, item.angle);
