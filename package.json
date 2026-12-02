@@ -22,12 +22,13 @@
     "check": "biome check",
     "format": "biome format --write",
     "test": "vitest",
-    "test:cdn": "npm run build && node scripts/test-pencode-local.mjs",
+    "test:cdn": "bun run build && node scripts/test-pencode-local.mjs",
     "docs": "typedoc",
-    "playground:install": "npm ci -w playground",
-    "playground:dev": "npm run build && npm run dev -w playground",
-    "playground:preview": "npm run build && npm run build -w playground && npm run preview -w playground",
-    "skills:validate": "node scripts/validate-skills.mjs"
+    "playground:install": "bun install --frozen-lockfile --filter playground",
+    "playground:dev": "bun run build && bun run --filter playground dev",
+    "playground:preview": "bun run build && bun run --filter playground build && bun run --filter playground preview",
+    "skills:validate": "node scripts/validate-skills.mjs",
+    "generate-rigby-options-schema": "node scripts/generate-rigby-options-schema.mjs && biome format --write src/ink/rigby-options-schema.generated.ts"
   },
   "exports": {
     ".": {
@@ -35,10 +36,24 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs",
       "default": "./dist/index.mjs"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js",
+      "require": "./dist/core.js",
+      "default": "./dist/core.js"
+    },
+    "./ink": {
+      "types": "./dist/ink.d.ts",
+      "import": "./dist/ink.mjs",
+      "require": "./dist/ink.cjs",
+      "default": "./dist/ink.mjs"
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.14",
+    "@biomejs/biome": "latest",
+    "@drincs/pixi-vn-ink": "^1.4.2",
+    "@drincs/pixi-vn-json": "^1.16.2",
     "jsdom": "^27.4.0",
     "ts-node": "^10.9.2",
     "tsup": "^9.0.0",
@@ -47,10 +62,14 @@
     "typescript": "^6.0.3",
     "vite": "^8.0.10",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.5",
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "@drincs/pixi-vn": ">=1.9.0"
+    "@drincs/pixi-vn": ">=1.9.0",
+    "@drincs/pixi-vn-ink": ">=1.1.6",
+    "@rigby2d/pixi-js": ">=0.6.2",
+    "zod": ">=4.4.0"
   },
   "keywords": [
     "game",
@@ -60,5 +79,23 @@
     "pixi-vn",
     "visual",
     "visual-novel"
-  ]
+  ],
+  "typesVersions": {
+    "*": {
+      "core": [
+        "./dist/core.d.ts"
+      ],
+      "ink": [
+        "./dist/ink.d.ts"
+      ]
+    }
+  },
+  "peerDependenciesMeta": {
+    "@drincs/pixi-vn-ink": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  }
 }

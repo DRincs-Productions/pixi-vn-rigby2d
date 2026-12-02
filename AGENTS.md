@@ -11,10 +11,10 @@ should cover new features and bug fixes whenever their behavior is observable in
 suite with:
 
 ```bash
-npm test
+bun run test
 ```
 
-The project also provides `npm run build`, `npm run lint`, and `npm run check` for build and code
+The project also provides `bun run build`, `bun run lint`, and `bun run check` for build and code
 quality checks. Keep tests focused on the library behavior rather than the example application.
 
 ## Playground
@@ -24,8 +24,8 @@ exercise integration behavior that is awkward or impossible to verify in Vitest,
 PixiJS rendering, browser timing, and visual interactions. It is a development and verification
 tool, not part of the published library API.
 
-Install its dependencies with `npm run playground:install`, then start it with
-`npm run playground:dev`. For a production-style build and preview, use `npm run playground:preview`.
+Install its dependencies with `bun run playground:install`, then start it with
+`bun run playground:dev`. For a production-style build and preview, use `bun run playground:preview`.
 When a change depends on real browser behavior, add or update a focused playground example and
 inspect the result in the browser. Chrome DevTools MCP can be used to inspect and interact with the
 running Playground when that MCP server is available in the agent environment: start the dev server,
@@ -46,7 +46,7 @@ the skill validation workflow skips its checks until at least one `skills/<name>
 Validate the skill files before release with:
 
 ```bash
-npm run skills:validate
+bun run skills:validate
 ```
 
 Each skill should live in its own `skills/<name>/SKILL.md` directory and include the required
