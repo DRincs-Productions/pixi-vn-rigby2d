@@ -8,7 +8,7 @@ if (!body) {
   throw new Error("body element not found");
 }
 
-Game.init(body, {}).then(() => {
+Game.init(body, { width: 1080, height: 1000 }).then(() => {
   // Pixi.JS UI Layer
   canvas.addLayer("ui", new Container());
 
