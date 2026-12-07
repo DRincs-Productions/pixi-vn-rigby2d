@@ -161,7 +161,7 @@ export default function App() {
                         if (!r || animations.length < 2) return;
                         r.playSequence(
                             animations.slice(0, 3).map((a) => [a, { loop: false }] as [string, { loop: boolean }]),
-                            { repeat: Number.POSITIVE_INFINITY },
+                            { loop: true },
                         );
                     }}
                 >

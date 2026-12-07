@@ -121,15 +121,24 @@ hero.playSequence(
         ["walk", { loop: true, duration: 2 }], // [animationName, RigbySequenceOptions]
         "jump",                                 // name only: the animation's own length
     ],
-    { repeat: Infinity },
+    { loop: true },
 );
 ```
 
-Entries are a name or `[name, { duration?, loop?, delay?, mix? }]`. Options are motion
-`SequenceOptions` plus `trackIndex` (**default: a new track**, unlike `setAnimation`) and
-`completeOnContinue`. The track is cleared before it starts and when it ends. Sequences are saved
-and resumed on load, so entries and options must be serializable (no callbacks). The return value is
-the motion controls without `pause`.
+Entries are a name or `[name, RigbySequenceOptions]`, where `RigbySequenceOptions` is
+`{ duration?, loop?, delay?, mix? }` (seconds). The second argument is
+`RigbySequencePlaybackOptions`:
+
+- `loop`: `true` to repeat forever, or a number of repetitions. `loopDelay`: pause between
+  repetitions.
+- `delay`, `duration`: start delay and total length of the sequence.
+- `trackIndex`: **default: a new track**, unlike `setAnimation`.
+- `completeOnContinue` (default `true`): cleared on the next narration step.
+
+All times are in seconds. The track is cleared before the sequence starts and when it ends. Active
+sequences are saved and restarted on load, so entries and options must be serializable (no
+callbacks). The return value can be awaited to wait for the sequence to finish; to stop a sequence,
+use `clearTrack(trackIndex)`, which stops both the schedule and the skeletal animation.
 
 ### Clearing
 
