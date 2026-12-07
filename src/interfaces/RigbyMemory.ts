@@ -1,5 +1,6 @@
 import type RigbyOptions from "@/interfaces/RigbyOptions";
 import type RigbySequenceOptions from "@/interfaces/RigbySequenceOptions";
+import type { RigbySequencePlaybackOptions } from "@/interfaces/RigbySequenceOptions";
 import type TrackMemory from "@/interfaces/TrackMemory";
 import type {
     AdditionalPositionsExtensionProps,
@@ -7,7 +8,6 @@ import type {
     CanvasBaseItemMemory,
     ListenerExtensionMemory,
 } from "@drincs/pixi-vn";
-import type { SequenceOptions } from "@drincs/pixi-vn/motion";
 import type { PointData } from "@drincs/pixi-vn/pixi.js";
 
 export default interface RigbyMemory
@@ -26,7 +26,7 @@ export default interface RigbyMemory
     sequenceTimelines: {
         [track: number]: {
             sequence: ([string, RigbySequenceOptions] | string)[];
-            options: SequenceOptions & { completeOnContinue?: boolean };
+            options: RigbySequencePlaybackOptions;
         };
     };
 }

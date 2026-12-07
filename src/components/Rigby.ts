@@ -1,4 +1,10 @@
-import type { RigbyMemory, RigbyOptions, RigbySequenceOptions } from "@/interfaces";
+import type {
+    RigbyMemory,
+    RigbyOptions,
+    RigbySequenceOptions,
+    RigbySequencePlaybackOptions,
+    RigbyTrackOptions,
+} from "@/interfaces";
 import { CompleteOnContinueTracks } from "@/memory/CompleteOnContinueTracks";
 import { logger } from "@/utils/log-utility";
 import { getSuperPivot } from "@/utils/props-utility";
@@ -15,13 +21,8 @@ import {
     RegisteredCanvasComponents,
     setMemoryContainer,
 } from "@drincs/pixi-vn";
-import {
-    type SegmentOptions,
-    type SequenceOptions,
-    timeline,
-} from "@drincs/pixi-vn/motion";
+import { timeline, type TimelineStep } from "@drincs/pixi-vn/animejs";
 import { type RigbyData, rigbyPixi } from "@drincs/pixi-vn-rigby2d/core";
-import type { AnimationPlaybackControlsWithThen } from "motion";
 import * as PIXI from "@drincs/pixi-vn/pixi.js";
 import type {
     ContainerChild,
@@ -39,20 +40,6 @@ const CoreRigby = runtime.RigbySkeleton;
 
 const loadedData = new Map<string, RigbyData>();
 const dataKey = (skeleton: string, atlas: string) => `${skeleton}\n${atlas}`;
-
-type TrackOptions = {
-    /** The track to play the animation on. */
-    trackIndex?: number;
-    /** Whether the animation loops until another one replaces it. */
-    loop?: boolean;
-    /** Crossfade in seconds from the previous animation on the track. */
-    mix?: number;
-    /**
-     * If true, the animation is stopped when the player continues to the next step.
-     * @default true
-     */
-    completeOnContinue?: boolean;
-};
 
 /**
  * Rigby2D skeleton component for Pixi’VN: plays skeletal animations exported from the Rigby2D editor,
@@ -157,8 +144,8 @@ export default class Rigby
     private sequenceTimelines: {
         [track: number]: {
             sequence: ([string, RigbySequenceOptions] | string)[];
-            options: SequenceOptions & { completeOnContinue?: boolean };
-            timeline: AnimationPlaybackControlsWithThen;
+            options: RigbySequencePlaybackOptions;
+            timeline: ReturnType<typeof timeline>;
         };
     } = {};
     get memory(): RigbyMemory {
@@ -246,7 +233,7 @@ export default class Rigby
      * @param options Track, loop, crossfade and `completeOnContinue` options.
      * @returns The track entry, or `null` if the animation does not exist (a warning is logged).
      */
-    setAnimation(animationName: string, options: TrackOptions = {}) {
+    setAnimation(animationName: string, options: RigbyTrackOptions = {}) {
         const { trackIndex = 0, loop = false, mix, completeOnContinue = true } = options;
         if (!this.hasAnimation(animationName)) {
             logger.warn(`Animation ${animationName} not found in skeleton ${this.skeletonUrl}`);
@@ -264,7 +251,7 @@ export default class Rigby
      */
     addAnimation(
         animationName: string,
-        options: TrackOptions & {
+        options: RigbyTrackOptions & {
             /**
              * Seconds after the previous animation started. If not provided, it starts when the
              * previous animation ends.
@@ -281,12 +268,12 @@ export default class Rigby
         return this.queue(animationName, loop, mix, trackIndex, delay ?? null);
     }
     /**
-     * Plays a sequence of animations on a track, one after another, driven by a `motion` timeline. Any
+     * Plays a sequence of animations on a track, one after another, driven by an Anime.js timeline. Any
      * animation on the track is cleared first. The sequence is tracked until it completes, at which
      * point the track is cleared automatically, and it is included in {@link memory}.
-     * @param sequence The animations to play, with their options. See https://motion.dev/docs/animate#timeline-sequences
+     * @param sequence Animation names and per-entry durations and delays in seconds.
      * @param options Timeline options, plus `trackIndex` and `completeOnContinue`.
-     * @returns The `motion` timeline controls (without `pause`, since pausing is not supported).
+     * @returns The Anime.js timeline. Its controls use milliseconds and only control the sequence scheduler.
      * @example
      * ```ts
      * hero.playSequence([
@@ -297,16 +284,8 @@ export default class Rigby
      */
     playSequence(
         sequence: ([string, RigbySequenceOptions] | string)[],
-        options: SequenceOptions & {
-            /**
-             * If true, the animation is stopped when the player continues to the next step.
-             * @default true
-             */
-            completeOnContinue?: boolean;
-            /** The track to play the animation on. */
-            trackIndex?: number;
-        } = {},
-    ): Omit<AnimationPlaybackControlsWithThen, "pause"> {
+        options: RigbySequencePlaybackOptions = {},
+    ) {
         try {
             sequence = createExportableElement(sequence);
         } catch (e) {
@@ -326,51 +305,68 @@ export default class Rigby
             trackIndex,
             completeOnContinue,
         });
-        timelineControls.then(() => this.clearTrack(trackIndex));
         this.sequenceTimelines[trackIndex] = { sequence, options, timeline: timelineControls };
+        timelineControls.play();
         return timelineControls;
     }
-    /**
-     * Builds and starts the `motion` timeline backing {@link playSequence}: each entry becomes a segment
-     * whose `onPlay` plays the animation, lasting the animation's own length unless `duration` is given.
-     * Entries whose animation is not found are skipped (with a warning).
-     */
     private setTrackSequence(
         sequence: ([string, RigbySequenceOptions] | string)[],
-        options: SequenceOptions & { completeOnContinue: boolean; trackIndex: number },
+        options: RigbySequencePlaybackOptions & { completeOnContinue: boolean; trackIndex: number },
     ) {
-        const { completeOnContinue, trackIndex, ...rest } = options;
-        const results: SegmentOptions[] = [];
-        sequence.forEach((item) => {
-            if (typeof item === "string") {
-                item = [item, {}];
+        const {
+            trackIndex,
+            completeOnContinue,
+            delay = 0,
+            duration,
+            loopDelay = 0,
+            ...timingOptions
+        } = options;
+        const steps: (
+            | { call: () => void; position: number }
+            | { timer: { duration: number }; position: number }
+        )[] = [];
+        let position = 0;
+        for (const item of sequence) {
+            const [name, entry] =
+                typeof item === "string" ? [item, {} as RigbySequenceOptions] : item;
+            const animationDuration = this.animationDuration(name);
+            if (!this.hasAnimation(name)) {
+                logger.warn(`Animation ${name} not found in skeleton ${this.skeletonUrl}`);
+                continue;
             }
-            const [animationName, animOptions] = item;
-            if (!this.hasAnimation(animationName)) {
-                logger.warn(`Animation ${animationName} not found in skeleton ${this.skeletonUrl}`);
-                return;
-            }
-            const {
-                loop,
-                mix,
-                delay,
-                duration = this.animationDuration(animationName) ?? undefined,
-                ...others
-            } = animOptions || {};
-            results.push({
-                ...others,
-                delay,
-                duration,
-                onPlay: () =>
-                    this.setAnimation(animationName, {
-                        loop,
-                        mix,
-                        trackIndex,
-                        completeOnContinue,
-                    }),
-            });
+            const { duration = animationDuration ?? 0, delay = 0, loop, mix } = entry;
+            position += Math.max(0, delay * 1000);
+            steps.push(
+                {
+                    call: () =>
+                        this.setAnimation(name, { trackIndex, completeOnContinue, loop, mix }),
+                    position,
+                },
+                { timer: { duration: Math.max(0, duration * 1000) }, position },
+            );
+            position += Math.max(0, duration * 1000);
+        }
+        const scale = duration === undefined || position === 0 ? 1 : (duration * 1000) / position;
+        const scaledSteps: TimelineStep[] = steps.map((step) =>
+            "timer" in step
+                ? {
+                      timer: { duration: step.timer.duration * scale },
+                      position: step.position * scale,
+                  }
+                : { call: step.call, position: step.position * scale },
+        );
+        const controls = timeline(scaledSteps, {
+            ...timingOptions,
+            autoplay: false,
+            delay: delay * 1000,
+            loopDelay: loopDelay * 1000,
+            onComplete: () => {
+                if (this.sequenceTimelines[trackIndex]?.timeline === controls) {
+                    this.clearTrack(trackIndex);
+                }
+            },
         });
-        return timeline(results, { ...rest });
+        return controls;
     }
     /**
      * Stops every animation, including any running {@link playSequence} timeline, and returns the
@@ -378,7 +374,7 @@ export default class Rigby
      */
     clearTracks() {
         Object.values(this.sequenceTimelines).forEach(({ timeline }) => {
-            timeline.stop();
+            timeline.cancel();
         });
         this.sequenceTimelines = {};
         this.stop();
@@ -389,7 +385,7 @@ export default class Rigby
      * @param trackIndex The track to clear.
      */
     clearTrack(trackIndex: number) {
-        this.sequenceTimelines[trackIndex]?.timeline.stop();
+        this.sequenceTimelines[trackIndex]?.timeline.cancel();
         delete this.sequenceTimelines[trackIndex];
         this.state.clearTrack(trackIndex);
     }

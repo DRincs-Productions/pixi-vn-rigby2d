@@ -1,11 +1,19 @@
-import type { AnimationOptionsCommon } from "@drincs/pixi-vn/motion";
+import type RigbyTrackOptions from "@/interfaces/RigbyTrackOptions";
+import type { TimingOptions } from "@drincs/pixi-vn/animejs";
 
-type RigbySequenceOptions = Pick<AnimationOptionsCommon, "duration"> & {
-    /** Whether the animation loops until another one replaces it. */
-    loop?: boolean;
+/** Options of one entry of {@link Rigby.playSequence}. All times are in seconds. */
+export default interface RigbySequenceOptions extends Pick<RigbyTrackOptions, "loop" | "mix"> {
+    /** How long this entry plays, in seconds. Defaults to the animation length. */
+    duration?: number;
     /** Delay in seconds before the animation starts. */
     delay?: number;
-    /** Crossfade in seconds from the previous animation on the track. */
-    mix?: number;
-};
-export default RigbySequenceOptions;
+}
+
+/**
+ * Serializable options of a whole {@link Rigby.playSequence}: the timing of the sequence (`loop`,
+ * `loopDelay`, `delay`, `duration`, `alternate`, `playbackRate`, ...; times in seconds) plus the track
+ * options. A sequence has no ease of its own and always starts immediately.
+ */
+export interface RigbySequencePlaybackOptions
+    extends Omit<TimingOptions, "ease" | "spring" | "autoplay">,
+        Pick<RigbyTrackOptions, "trackIndex" | "completeOnContinue"> {}

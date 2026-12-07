@@ -29,7 +29,7 @@ Installation, peer dependencies and the **required side-effect import in `main.t
 
 | Entry point | Exports |
 | --- | --- |
-| `@drincs/pixi-vn-rigby2d` | `Rigby` (the Pixi'VN component); types `RigbyOptions`, `RigbyMemory`, `RigbySequenceOptions`, `TrackMemory` |
+| `@drincs/pixi-vn-rigby2d` | `Rigby` (the Pixi'VN component); types `RigbyOptions`, `RigbyMemory`, `RigbyTrackOptions`, `RigbySequenceOptions`, `RigbySequencePlaybackOptions`, `TrackMemory` |
 | `@drincs/pixi-vn-rigby2d/core` | Re-export of the raw `@rigby2d/pixi-js` runtime (`RigbySkeletonOptions`, `TrackSnapshot`, ...) |
 | `@drincs/pixi-vn-rigby2d/ink` | `createRigbyHandler`, `parseShowRigbyTail` (see `pixi-vn-rigby2d-ink`) |
 
@@ -106,7 +106,7 @@ hero?.addAnimation("idle", { loop: true, delay: 0.2 });
 hero?.setAnimation("wave", { trackIndex: 1, mix: 0.2 }); // layered on track 1, crossfaded
 ```
 
-- `setAnimation(name, { trackIndex = 0, loop = false, mix?, completeOnContinue = true })`: replaces
+- `setAnimation(name, RigbyTrackOptions)`, with `{ trackIndex = 0, loop = false, mix?, completeOnContinue = true }`: replaces
   the animation on the track. Returns the track entry, or `null` (with a warning) if it does not exist.
 - `addAnimation(name, { trackIndex = 0, loop = false, mix?, delay?, completeOnContinue = true })`:
   queues after the current one. `delay` is in seconds. Both methods default to **track 0**.
@@ -132,6 +132,7 @@ Entries are a name or `[name, RigbySequenceOptions]`, where `RigbySequenceOption
 - `loop`: `true` to repeat forever, or a number of repetitions. `loopDelay`: pause between
   repetitions.
 - `delay`, `duration`: start delay and total length of the sequence.
+- `alternate`, `reversed`, `playbackRate`: play direction and speed of the sequence.
 - `trackIndex`: **default: a new track**, unlike `setAnimation`.
 - `completeOnContinue` (default `true`): cleared on the next narration step.
 

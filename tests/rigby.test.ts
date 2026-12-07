@@ -69,7 +69,18 @@ describe("Rigby", () => {
 
     test("playSequence is exported in memory and stopped by clearTrack", () => {
         const rigby = new Rigby({ ...options, autoUpdate: false });
-        rigby.playSequence(["idle", ["wave", { duration: 1 }]], { trackIndex: 2 });
+        const timeline = rigby.playSequence(
+            [["idle", { duration: 0.5 }], ["wave", { delay: 0.25 }]],
+            { trackIndex: 2 },
+        );
+        timeline.pause();
+        expect(timeline.duration).toBe(2750);
+        timeline.seek(100);
+        expect(rigby.state.tracks[2]?.name).toBe("idle");
+        timeline.seek(600);
+        expect(rigby.state.tracks[2]?.name).toBe("idle");
+        timeline.seek(800);
+        expect(rigby.state.tracks[2]?.name).toBe("wave");
         expect(rigby.memory.sequenceTimelines[2]?.sequence).toHaveLength(2);
         rigby.clearTrack(2);
         expect(rigby.memory.sequenceTimelines[2]).toBeUndefined();
