@@ -15,6 +15,17 @@
   "workspaces": [
     "playground"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DRincs-Productions/pixi-vn-rigby2d.git"
+  },
+  "author": "DRincs-Productions",
+  "license": "LGPL-2.1",
+  "bugs": {
+    "url": "https://github.com/DRincs-Productions/pixi-vn-rigby2d/issues"
+  },
+  "homepage": "https://pixi-vn.com/start/canvas-rigby2d",
+  "funding": "https://github.com/DRincs-Productions/pixi-vn?sponsor=1",
   "scripts": {
     "dev": "tsup --watch",
     "build": "tsup --config tsup.config.ts",
@@ -78,7 +89,11 @@
     "pixi",
     "pixi-vn",
     "visual",
-    "visual-novel"
+    "visual-novel",
+    "rigby2d",
+    "skeletal-animation",
+    "2d",
+    "animation"
   ],
   "typesVersions": {
     "*": {
