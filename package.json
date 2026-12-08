@@ -1,7 +1,7 @@
 {
   "name": "@drincs/pixi-vn-rigby2d",
   "description": "Rigby2D integration for Pixi'VN",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
@@ -52,8 +52,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "latest",
-    "@drincs/pixi-vn-ink": "^1.4.2",
-    "@drincs/pixi-vn-json": "^1.16.2",
+    "@drincs/pixi-vn-ink": "^1.5.0",
+    "@drincs/pixi-vn-json": "^1.17.0",
     "jsdom": "^27.4.0",
     "ts-node": "^10.9.2",
     "tsup": "^9.0.0",
@@ -67,7 +67,7 @@
   },
   "peerDependencies": {
     "@drincs/pixi-vn": ">=1.10.0",
-    "@drincs/pixi-vn-ink": ">=1.1.6",
+    "@drincs/pixi-vn-ink": ">=1.5.0",
     "@rigby2d/pixi-js": ">=0.6.2",
     "zod": ">=4.4.0"
   },

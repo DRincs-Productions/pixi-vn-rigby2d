@@ -6,8 +6,8 @@
       "name": "@drincs/pixi-vn-rigby2d",
       "devDependencies": {
         "@biomejs/biome": "latest",
-        "@drincs/pixi-vn-ink": "^1.4.2",
-        "@drincs/pixi-vn-json": "^1.16.2",
+        "@drincs/pixi-vn-ink": "^1.5.0",
+        "@drincs/pixi-vn-json": "^1.17.0",
         "jsdom": "^27.4.0",
         "ts-node": "^10.9.2",
         "tsup": "^9.0.0",
@@ -21,7 +21,7 @@
       },
       "peerDependencies": {
         "@drincs/pixi-vn": ">=1.10.0",
-        "@drincs/pixi-vn-ink": ">=1.1.6",
+        "@drincs/pixi-vn-ink": ">=1.5.0",
         "@rigby2d/pixi-js": ">=0.6.2",
         "zod": ">=4.4.0",
       },
@@ -131,11 +131,11 @@
 
     "@csstools/css-tokenizer": ["@csstools/css-tokenizer@4.0.3", "", {}, "sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA=="],
 
-    "@drincs/pixi-vn": ["@drincs/pixi-vn@1.9.11", "", { "dependencies": { "tinyglobby": "^0.2.16" }, "peerDependencies": { "@pixi/devtools": ">=2.0.1", "motion": ">=12.38.0", "pixi-filters": ">=6.1.0", "pixi.js": ">=8.17.0", "tone": ">=15.1.0", "vite": ">=5.0.0" }, "optionalPeers": ["vite"] }, "sha512-YvZCTdhO0usDTBdHJ9l5p+2EmR8TzzfomOEGTAqSlIiFt96Q/Zd1VxrFhlcVENvyJ99O5qjs8AZHkv8x7zWryg=="],
+    "@drincs/pixi-vn": ["@drincs/pixi-vn@1.10.0", "", { "dependencies": { "tinyglobby": "^0.2.16" }, "peerDependencies": { "@pixi/devtools": ">=2.0.1", "animejs": ">=5.0.0", "motion": ">=12.38.0", "pixi-filters": ">=6.1.0", "pixi.js": ">=8.17.0", "tone": ">=15.1.0", "vite": ">=5.0.0" }, "optionalPeers": ["motion", "vite"] }, "sha512-9B5KDY0zDpan0AXv/dATVLkkMS2s/E6O9isc/ZRvPPyyTF4E60Vw+zTjutYg3yhc6toR9c+EXPeUmJ5gDs2O/Q=="],
 
-    "@drincs/pixi-vn-ink": ["@drincs/pixi-vn-ink@1.4.2", "", { "dependencies": { "@drincs/pixi-vn-json": "^1.16.2" }, "peerDependencies": { "@drincs/pixi-vn": ">=1.9.9", "vite": "*", "zod": ">=4.4.0" }, "optionalPeers": ["vite"] }, "sha512-vAjc9J4vB90DRBGUYkj3HHU4W1JWjHYAAlOfpQY7cE7vy9vY8yGeNOQle1lcTSz2rESWskpNAkp5S9ncdu5wrQ=="],
+    "@drincs/pixi-vn-ink": ["@drincs/pixi-vn-ink@1.5.0", "", { "dependencies": { "@drincs/pixi-vn-json": "^1.17.0" }, "peerDependencies": { "@drincs/pixi-vn": ">=1.10.0", "vite": "*", "zod": ">=4.4.0" }, "optionalPeers": ["vite"] }, "sha512-upDOgS6XHDFfps+MNf63nCoU7e889xSIOuhfvmMpWhv5y/l8p3FrwfyNM+V+iJ7dz4t6rhBMgXBqPWVZkBAsyg=="],
 
-    "@drincs/pixi-vn-json": ["@drincs/pixi-vn-json@1.16.2", "", { "peerDependencies": { "@drincs/pixi-vn": ">=1.9.9", "zod": ">=4.4.0" } }, "sha512-+C1wQ4H31jVkGkiDdBf95lZKR3zKJWW1sn1CVC6n9GTZ4m338v2roKF1PI7T02RfRlUn6RhSIplB/v2EKMyzCA=="],
+    "@drincs/pixi-vn-json": ["@drincs/pixi-vn-json@1.17.0", "", { "peerDependencies": { "@drincs/pixi-vn": ">=1.10.0", "zod": ">=4.4.0" } }, "sha512-8kVNQBvx2Ml0G8ioYfCpsTFIWJo2aey/ZXbvbq21GivISppeSQWR+eS57nc4u5tbW8QhjU5w+XSdA4/VErEdSw=="],
 
     "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
 
@@ -367,6 +367,8 @@
 
     "agent-base": ["agent-base@7.1.4", "", {}, "sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ=="],
 
+    "animejs": ["animejs@5.0.1", "", { "peerDependencies": { "@types/three": ">=0.150.0", "three": ">=0.150.0" }, "optionalPeers": ["@types/three", "three"] }, "sha512-GHtCu9uDUcVxDjGFiZ5VGN5OZSt3KExdMrtITnRXYQIZXt8GmHeImjI5uno6lDXhdEQ0SIoWbqX73m1kFaDYhw=="],
+
     "any-promise": ["any-promise@1.3.0", "", {}, "sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A=="],
 
     "arg": ["arg@4.1.3", "", {}, "sha512-58S9QDqG0Xx27YwPSt9fJxivjYl432YCwfDMfZ+71RAqUrZef7LrKQZ3LHLOwCS4FLNBplP533Zx895SeOCHvA=="],
@@ -447,8 +449,6 @@
 
     "fix-dts-default-cjs-exports": ["fix-dts-default-cjs-exports@1.0.1", "", { "dependencies": { "magic-string": "^0.30.17", "mlly": "^1.7.4", "rollup": "^4.34.8" } }, "sha512-pVIECanWFC61Hzl2+oOCtoJ3F17kglZC/6N94eRWycFgBH35hHx0Li604ZIzhseh97mf2p0cv7vVrOZGoqhlEg=="],
 
-    "framer-motion": ["framer-motion@12.43.0", "", { "dependencies": { "motion-dom": "^12.43.0", "motion-utils": "^12.39.0", "tslib": "^2.4.0" }, "peerDependencies": { "@emotion/is-prop-valid": "*", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["@emotion/is-prop-valid", "react", "react-dom"] }, "sha512-1eaL3RvR/kAlbG7UYcpMptEyzPoENO0c6w7ZnB3/hh2vSAz/6uGAFn6fdoqTBguNstf3MsFhJHsD/0DHiclG+g=="],
-
     "fsevents": ["fsevents@2.3.3", "", { "os": "darwin", "hasInstallScript": true }, "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw=="],
 
     "gensync": ["gensync@1.0.0-beta.2", "", {}, "sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg=="],
@@ -528,12 +528,6 @@
     "minimatch": ["minimatch@10.2.6", "", { "dependencies": { "brace-expansion": "^5.0.8" } }, "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A=="],
 
     "mlly": ["mlly@1.8.2", "", { "dependencies": { "acorn": "^8.16.0", "pathe": "^2.0.3", "pkg-types": "^1.3.1", "ufo": "^1.6.3" } }, "sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA=="],
-
-    "motion": ["motion@12.43.0", "", { "dependencies": { "framer-motion": "^12.43.0", "tslib": "^2.4.0" }, "peerDependencies": { "@emotion/is-prop-valid": "*", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["@emotion/is-prop-valid", "react", "react-dom"] }, "sha512-BQgQbSa9Hn3/mtbib0MK53y6JSANa+YKUKlaYnWzAVDH424RYQ5LVpV3pNiWH00BA2z4ojsSdMzqT7g2FQwjuQ=="],
-
-    "motion-dom": ["motion-dom@12.43.0", "", { "dependencies": { "motion-utils": "^12.39.0" } }, "sha512-azKON4d9S65PEoFUiQTMTgPheEmzf2QngdRc50AKfJp9Q9mmcBVw22c8eMq9k8kxOFHdL7+WZY7N/5F/lwiDag=="],
-
-    "motion-utils": ["motion-utils@12.39.0", "", {}, "sha512-8nadJAJjTtqRkmRF36FoJTrywK9nnFmnPwnSMyxaOCU7GDjN9RTMJIxx9De8ErM+vpPhMccr/6fo5WciyQLnMQ=="],
 
     "ms": ["ms@2.1.3", "", {}, "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="],
 

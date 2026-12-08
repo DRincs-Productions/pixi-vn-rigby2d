@@ -1,7 +1,7 @@
 import { createRigbyHandler, parseShowRigbyTail } from "@/ink";
 import { logger } from "@/utils/log-utility";
 import { canvas } from "@drincs/pixi-vn";
-import { moveOut, pushOut, removeWithDissolve, removeWithFade, zoomOut } from "@drincs/pixi-vn/canvas";
+import { transitions } from "@drincs/pixi-vn/canvas";
 import { HashtagCommands } from "@drincs/pixi-vn-ink";
 import { executeEntranceTransition } from "@drincs/pixi-vn-json/actions";
 import type { PixiVNJsonLabelStep } from "@drincs/pixi-vn-json/schema";
@@ -25,12 +25,16 @@ vi.mock("@drincs/pixi-vn-json/actions", async (importOriginal) => {
 });
 
 vi.mock("@drincs/pixi-vn/canvas", () => ({
-    removeWithDissolve: vi.fn(() => ["ticker-dissolve"]),
-    removeWithFade: vi.fn(() => ["ticker-fade"]),
-    moveOut: vi.fn(() => ["ticker-moveout"]),
-    zoomOut: vi.fn(() => ["ticker-zoomout"]),
-    pushOut: vi.fn(() => ["ticker-pushout"]),
+    transitions: {
+        removeWithDissolve: vi.fn(() => ["ticker-dissolve"]),
+        removeWithFade: vi.fn(() => ["ticker-fade"]),
+        moveOut: vi.fn(() => ["ticker-moveout"]),
+        zoomOut: vi.fn(() => ["ticker-zoomout"]),
+        pushOut: vi.fn(() => ["ticker-pushout"]),
+    },
 }));
+
+const { moveOut, pushOut, removeWithDissolve, removeWithFade, zoomOut } = transitions;
 
 const step = {} as unknown as PixiVNJsonLabelStep;
 

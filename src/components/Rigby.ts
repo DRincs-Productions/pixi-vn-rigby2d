@@ -285,7 +285,7 @@ export default class Rigby
     playSequence(
         sequence: ([string, RigbySequenceOptions] | string)[],
         options: RigbySequencePlaybackOptions = {},
-    ) {
+    ): ReturnType<typeof timeline> {
         try {
             sequence = createExportableElement(sequence);
         } catch (e) {
