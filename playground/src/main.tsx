@@ -1,4 +1,4 @@
-import { Container, Game, canvas, sound } from "@drincs/pixi-vn";
+import { Container, Game, canvas } from "@drincs/pixi-vn";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 
@@ -10,12 +10,7 @@ if (!body) {
 
 Game.init(body, { width: 1080, height: 1000 }).then(() => {
   // Pixi.JS UI Layer
-  canvas.addLayer("ui", new Container());
-
-  // Sound setup
-  sound.addChannel("bgm", { background: true });
-  sound.addChannel("sfx");
-  sound.defaultChannelAlias = "sfx";
+  canvas.layers.add("ui", new Container());
 
   // React setup with ReactDOM
   const root = document.getElementById("root");
@@ -23,7 +18,7 @@ Game.init(body, { width: 1080, height: 1000 }).then(() => {
     throw new Error("root element not found");
   }
 
-  const htmlLayout = canvas.addHtmlLayer("ui", root);
+  const htmlLayout = canvas.htmlLayers.add("ui", root);
   if (!htmlLayout) {
     throw new Error("htmlLayout not found");
   }
