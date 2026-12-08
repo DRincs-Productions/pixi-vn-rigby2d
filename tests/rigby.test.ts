@@ -1,7 +1,7 @@
 import { Rigby } from "@/components";
-import { RegisteredCanvasComponents } from "@drincs/pixi-vn";
-import { Texture } from "@drincs/pixi-vn/pixi.js";
-import { beforeAll, describe, expect, test } from "vitest";
+import { canvas, RegisteredCanvasComponents } from "@drincs/pixi-vn";
+import { Rectangle, Texture } from "@drincs/pixi-vn/pixi.js";
+import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { rigbyTestData } from "./fixtures/tiny";
 
 beforeAll(async () => {
@@ -89,4 +89,31 @@ describe("Rigby", () => {
 
 test("fixture textures are PixiJS textures", () => {
     expect(Texture.WHITE).toBeDefined();
+});
+
+describe("Rigby align", () => {
+    beforeEach(() => {
+        vi.spyOn(canvas, "screen", "get").mockReturnValue(new Rectangle(0, 0, 1000, 800));
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    test.each([
+        ["no anchor, positive scale", undefined, 1],
+        ["no anchor, negative scale", undefined, -1],
+        ["anchor 0.5, positive scale", 0.5, 1],
+        ["anchor 0.5, negative scale", 0.5, -1],
+    ])("xAlign and yAlign read back what was set (%s)", (_name, anchor, scaleX) => {
+        const rigby = new Rigby({ ...options, autoUpdate: false });
+        expect(rigby.width).toBeGreaterThan(0);
+        if (anchor !== undefined) rigby.anchor = anchor;
+        rigby.scale.x = scaleX;
+        rigby.xAlign = 0.3;
+        rigby.yAlign = 0.8;
+        expect(rigby.xAlign).toBeCloseTo(0.3);
+        expect(rigby.yAlign).toBeCloseTo(0.8);
+        expect(rigby.align.x).toBeCloseTo(0.3);
+        expect(rigby.align.y).toBeCloseTo(0.8);
+    });
 });
