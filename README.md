@@ -84,3 +84,33 @@ With lazy loading (code-split routes, dynamically imported labels, a save loaded
 ```ts
 import "@drincs/pixi-vn-rigby2d";
 ```
+
+## Agent Skills
+
+Pixi’VN Rigby2D includes [Agent Skills](https://www.skills.sh/) for AI coding assistants,
+covering the TypeScript integration and Ink commands.
+
+**Codex**:
+
+```bash
+npx skills@latest add DRincs-Productions/pixi-vn-rigby2d@latest --skill '*' --agent codex -g -y
+```
+
+**Claude Code**:
+
+```bash
+npx skills@latest add DRincs-Productions/pixi-vn-rigby2d@latest --skill '*' --agent claude-code -g -y
+```
+
+**Other agents (Universal)**:
+
+```bash
+npx skills@latest add DRincs-Productions/pixi-vn-rigby2d@latest --skill '*' --agent universal -g -y
+```
+
+Available skills:
+
+- [pixi-vn-rigby2d](skills/getting-started/SKILL.md) — installation, the required `main.ts` import,
+  loading skeletons, skins, animations on tracks, sequences and saved state.
+- [pixi-vn-rigby2d-ink](skills/ink/SKILL.md) — registering and using the Rigby2D Ink commands,
+  including entrance/exit transitions.
