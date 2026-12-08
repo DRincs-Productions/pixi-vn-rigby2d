@@ -8,7 +8,7 @@ Part of the `pixi-vn-rigby2d` skill — read `SKILL.md` (the index) first.
 npm install @drincs/pixi-vn-rigby2d @rigby2d/pixi-js
 ```
 
-Peer dependencies: `@drincs/pixi-vn` (>= 1.9.0) and `@rigby2d/pixi-js` (^0.6.2).
+Peer dependencies: `@drincs/pixi-vn` (>= 1.10.0) and `@rigby2d/pixi-js` (^0.6.2).
 `@drincs/pixi-vn-ink` and `zod` are only needed for the ink integration.
 
 ### Required: import the package in the entry file
