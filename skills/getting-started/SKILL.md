@@ -66,7 +66,7 @@ await Assets.loadBundle("start"); // or: await Assets.load(["hero-skeleton", "he
 ```
 
 The constructor **throws** if the skeleton or atlas is not loaded. `Rigby.load(skeleton, atlas)` is a
-deprecated shortcut for `Assets.load([skeleton, atlas])`: do not use it in new code. When restoring a save,
+deprecated shortcut for loading both: do not use it in new code. When restoring a save,
 the component loads `memory.skeleton`/`memory.atlas` itself, so those aliases must be in the manifest.
 
 ## Showing a Rigby component
@@ -179,5 +179,9 @@ import described in `setup.md`.
   only imported lazily (see `setup.md`).
 - Constructing `Rigby` before the skeleton and atlas are loaded (`Assets.load`/`loadBundle`) throws.
 - Always load the skeleton and the atlas together; the atlas asset also contains its page textures.
+- With Spine's PixiJS runtime in the same project, Spine's loader handles a plain `.atlas` (the file
+  format is the same, and Pixi keeps one asset per file). For a Rigby2D atlas add `parser: "rigby-atlas"`
+  to its manifest entry: `{ alias: "hero-atlas", src: "assets/hero.atlas", parser: "rigby-atlas" }`.
+  Otherwise `new Rigby(...)` throws that the atlas was loaded by another `.atlas` loader.
 - `playSequence` without `trackIndex` uses a new track, not track 0.
 - Animation and skin names are case sensitive and come from the Rigby2D project.

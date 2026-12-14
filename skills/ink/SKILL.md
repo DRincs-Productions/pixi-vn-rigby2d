@@ -39,7 +39,7 @@ Calling it twice registers the commands twice.
 ```
 
 - `skeleton` and `atlas` are **required** and are the **asset aliases** from the manifest (URLs also work). Without
-  them an error is logged and nothing is shown. The command runs `Assets.load` on them itself, so a
+  them an error is logged and nothing is shown. The command loads them itself (`Rigby.load`, which also works next to Spine's runtime), so a
   bundle load beforehand is optional.
 - Other properties go to `RigbyOptions`: `xAlign`, `yAlign`, `x`, `y`, `alpha`, `scale`, `skin`,
   `animation`, `loop`, ...
@@ -127,5 +127,5 @@ Hero: Let's go.
 ## Gotchas
 
 - `createRigbyHandler` not called: `# show rigby ...` is an unknown hashtag command.
-- `skeleton`/`atlas` missing or given as asset aliases: nothing appears (they are URLs).
+- `skeleton`/`atlas` missing: an error is logged and nothing appears. They are asset aliases from the manifest (or URLs).
 - Unlike `# play`, `# set animation` replaces rather than queues.

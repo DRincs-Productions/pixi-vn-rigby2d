@@ -6,20 +6,15 @@ import { HashtagCommands } from "@drincs/pixi-vn-ink";
 import { executeEntranceTransition } from "@drincs/pixi-vn-json/actions";
 import type { PixiVNJsonLabelStep } from "@drincs/pixi-vn-json/schema";
 import { Rigby } from "@drincs/pixi-vn-rigby2d";
-import { Assets } from "@drincs/pixi-vn/pixi.js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock("@drincs/pixi-vn-rigby2d", () => {
     const Rigby = vi.fn(function (this: Record<string, unknown>, options: Record<string, unknown>) {
         Object.assign(this, options);
-    });
+    }) as unknown as { load: unknown };
+    Rigby.load = vi.fn(async () => undefined);
     return { Rigby };
 });
-
-vi.mock("@drincs/pixi-vn/pixi.js", async (importOriginal) => ({
-    ...(await importOriginal<typeof import("@drincs/pixi-vn/pixi.js")>()),
-    Assets: { load: vi.fn(async () => undefined) },
-}));
 
 vi.mock("@drincs/pixi-vn-json/actions", async (importOriginal) => {
     const actual = await importOriginal<typeof import("@drincs/pixi-vn-json/actions")>();
@@ -139,7 +134,7 @@ describe("createRigbyHandler: running '# show rigby' through HashtagCommands.run
             {} as never,
         );
 
-        expect(Assets.load).toHaveBeenCalledWith(["heroSkeleton", "heroAtlas"]);
+        expect(Rigby.load).toHaveBeenCalledWith("heroSkeleton", "heroAtlas");
         expect(Rigby).toHaveBeenCalledWith({ skeleton: "heroSkeleton", atlas: "heroAtlas" });
 
         expect(canvas.add).toHaveBeenCalledTimes(1);
@@ -204,7 +199,7 @@ describe("createRigbyHandler: running '# show rigby' through HashtagCommands.run
         );
 
         expect(errorSpy).toHaveBeenCalled();
-        expect(Assets.load).not.toHaveBeenCalled();
+        expect(Rigby.load).not.toHaveBeenCalled();
         expect(Rigby).not.toHaveBeenCalled();
         expect(canvas.add).not.toHaveBeenCalled();
     });
@@ -215,7 +210,7 @@ describe("createRigbyHandler: running '# show rigby' through HashtagCommands.run
         await HashtagCommands.run("show rigby hero atlas heroAtlas", step, {} as never);
 
         expect(errorSpy).toHaveBeenCalled();
-        expect(Assets.load).not.toHaveBeenCalled();
+        expect(Rigby.load).not.toHaveBeenCalled();
         expect(Rigby).not.toHaveBeenCalled();
         expect(canvas.add).not.toHaveBeenCalled();
     });
@@ -225,7 +220,7 @@ describe("createRigbyHandler: running '# show rigby' through HashtagCommands.run
 
         expect(result).toBeUndefined();
         expect(Rigby).not.toHaveBeenCalled();
-        expect(Assets.load).not.toHaveBeenCalled();
+        expect(Rigby.load).not.toHaveBeenCalled();
     });
 });
 
