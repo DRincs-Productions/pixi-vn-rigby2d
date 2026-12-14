@@ -1,4 +1,5 @@
 import { canvas } from "@drincs/pixi-vn";
+import { Assets } from "@drincs/pixi-vn/pixi.js";
 import { Rigby } from "@drincs/pixi-vn-rigby2d";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -6,6 +7,7 @@ type Example = {
     id: string;
     title: string;
     description: string;
+    /** Asset aliases from `manifest.ts`. */
     skeleton: string;
     atlas: string;
     /** Animation played when the example opens. */
@@ -20,8 +22,8 @@ const EXAMPLES: Example[] = [
         title: "Mecha (Spine-like)",
         description:
             "DragonBones “mecha_1502b” converted to a Spine JSON skeleton (see scripts/convert-dragonbones.mjs): rigid bones, IK legs and slot animation. Weapons and flames are nested armatures and are not converted.",
-        skeleton: "/mecha/mecha.json",
-        atlas: "/mecha/mecha.atlas",
+        skeleton: "mecha-skeleton",
+        atlas: "mecha-atlas",
         animation: "idle",
         height: 480,
     },
@@ -30,8 +32,8 @@ const EXAMPLES: Example[] = [
         title: "Nila (Live2D-like)",
         description:
             "Spine 4.3 binary (.skel) character built for a Live2D-style puppet: layered face parts, eyes, brows and hair that you can combine on separate tracks.",
-        skeleton: "/nila/nila.skel",
-        atlas: "/nila/nila.atlas",
+        skeleton: "nila-skeleton",
+        atlas: "nila-atlas",
         animation: "idle",
         height: 820,
     },
@@ -56,7 +58,7 @@ export default function App() {
         setStatus("loading…");
         (async () => {
             try {
-                await Rigby.load(example.skeleton, example.atlas);
+                await Assets.loadBundle(example.id); // skeleton + atlas (and its PNG pages) from the manifest
                 if (cancelled) return;
                 canvas.remove(KEY);
                 const character = new Rigby({

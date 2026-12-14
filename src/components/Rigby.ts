@@ -22,7 +22,6 @@ import {
     setMemoryContainer,
 } from "@drincs/pixi-vn";
 import { timeline, type TimelineStep } from "@drincs/pixi-vn/animejs";
-import { getAtlasAsset, registerRigbyLoaders } from "@/components/rigbyAssets";
 import { type RigbyData, rigbyPixi } from "@drincs/pixi-vn-rigby2d/core";
 import * as PIXI from "@drincs/pixi-vn/pixi.js";
 import type {
@@ -38,31 +37,6 @@ const CANVAS_RIGBY_ID = "Rigby";
 /** The Rigby2D runtime, created for the PixiJS instance Pixi’VN renders with. */
 const runtime = rigbyPixi(PIXI as unknown as Parameters<typeof rigbyPixi>[0]);
 const CoreRigby = runtime.RigbySkeleton;
-
-registerRigbyLoaders();
-
-const loadedData = new Map<string, RigbyData>();
-const dataKey = (skeleton: string, atlas: string) => `${skeleton}\n${atlas}`;
-
-/**
- * Builds (once per pair) the runtime data from the skeleton and atlas loaded with `Assets.load`.
- * @throws If either asset is not loaded yet.
- */
-function resolveData(skeleton: string, atlas: string): RigbyData {
-    const key = dataKey(skeleton, atlas);
-    const cached = loadedData.get(key);
-    if (cached) return cached;
-    const skel = PIXI.Assets.get(skeleton);
-    const atlasAsset = getAtlasAsset(atlas);
-    if (!skel || !atlasAsset) {
-        throw new Error(
-            `Rigby2D: "${skeleton}" and "${atlas}" are not loaded. Load them with "await Assets.load([skeleton, atlas])" (or an asset bundle) first.`,
-        );
-    }
-    const data = runtime.parseRigby(skel, atlasAsset.text, atlasAsset.pages);
-    loadedData.set(key, data);
-    return data;
-}
 
 /**
  * Rigby2D skeleton component for Pixi’VN: plays skeletal animations exported from the Rigby2D editor,
@@ -116,7 +90,7 @@ export default class Rigby
      */
     static async load(skeleton: string, atlas: string): Promise<RigbyData> {
         await PIXI.Assets.load([skeleton, atlas]);
-        return resolveData(skeleton, atlas);
+        return runtime.getRigby(skeleton, atlas);
     }
 
     /**
@@ -138,7 +112,7 @@ export default class Rigby
             label,
             ...containerOptions
         } = options;
-        const data = resolveData(skeleton, atlas);
+        const data = runtime.getRigby(skeleton, atlas);
         const { anchor, align, percentagePosition, ...restOptions } =
             analizePositionsExtensionProps(containerOptions) || {};
         super(data, {

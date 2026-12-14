@@ -1,6 +1,8 @@
 import { Container, Game, canvas } from "@drincs/pixi-vn";
+import { Assets } from "@drincs/pixi-vn/pixi.js";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { manifest } from "./manifest";
 
 // Canvas setup with PIXI
 const body = document.body;
@@ -9,6 +11,8 @@ if (!body) {
 }
 
 Game.init(body, { width: 1080, height: 1000 }).then(() => {
+  for (const { name, assets } of manifest.bundles) Assets.addBundle(name, assets);
+
   // Pixi.JS UI Layer
   canvas.layers.add("ui", new Container());
 
