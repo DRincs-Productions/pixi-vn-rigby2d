@@ -39,8 +39,8 @@ Calling it twice registers the commands twice.
 ```
 
 - `skeleton` and `atlas` are **required** and are the **asset aliases** from the manifest (URLs also work). Without
-  them an error is logged and nothing is shown. The command loads them itself (`Rigby.load`, i.e.
-  `Assets.load`), so a bundle load beforehand is optional.
+  them an error is logged and nothing is shown. The command runs `Assets.load` on them itself, so a
+  bundle load beforehand is optional.
 - Other properties go to `RigbyOptions`: `xAlign`, `yAlign`, `x`, `y`, `alpha`, `scale`, `skin`,
   `animation`, `loop`, ...
 - Entrance transitions: `dissolve`, `fade`, `movein`, `zoomin`, `pushin`.

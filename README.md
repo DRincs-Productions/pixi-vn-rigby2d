@@ -55,7 +55,7 @@ hero.y = canvas.height;
 canvas.add("hero", hero);
 ```
 
-`skeleton` and `atlas` are asset aliases (or URLs). Loading them with `Assets.load` / `Assets.loadBundle` is enough: the `.skel` and `.atlas` files have their own loaders, and the atlas also loads its page images. A `Rigby` can only be created after both are loaded, otherwise the constructor throws. `await Rigby.load(skeleton, atlas)` is an optional shortcut for `await Assets.load([skeleton, atlas])`.
+`skeleton` and `atlas` are asset aliases (or URLs). Loading them with `Assets.load` / `Assets.loadBundle` is enough: the `.skel` and `.atlas` files have their own loaders, and the atlas also loads its page images. A `Rigby` can only be created after both are loaded, otherwise the constructor throws. `Rigby.load(skeleton, atlas)` still works but is deprecated: use `Assets.load`.
 
 ## Animations
 

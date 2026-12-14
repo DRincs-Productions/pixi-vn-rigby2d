@@ -108,9 +108,9 @@ export default class Rigby
         AdditionalPositionsExtension
 {
     /**
-     * Optional shortcut for `await Assets.load([skeleton, atlas])`. Loading the skeleton (`.skel` or
-     * `.json`) and the atlas (`.atlas`, which also loads its page images) with `Assets.load` or an asset
-     * bundle is enough to create a {@link Rigby}: calling this method is not required.
+     * Shortcut for `await Assets.load([skeleton, atlas])`.
+     * @deprecated Load the skeleton (`.skel` or `.json`) and the atlas (`.atlas`, which also loads its
+     * page images) with `Assets.load` or an asset bundle: that is enough to create a {@link Rigby}.
      * @param skeleton Asset alias or URL of the `.skel` or `.json` file.
      * @param atlas Asset alias or URL of the `.atlas` file.
      */

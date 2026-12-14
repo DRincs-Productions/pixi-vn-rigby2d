@@ -1,6 +1,6 @@
 ---
 name: pixi-vn-rigby2d
-description: Entry point for @drincs/pixi-vn-rigby2d, the Rigby2D skeletal animation integration for Pixi'VN. Use when a Pixi'VN project needs to install the package, register it in main.ts, load a Rigby2D skeleton/atlas with Rigby.load, show a `Rigby` component on the canvas, switch skins, play/queue/sequence animations on tracks, clear tracks, combine Rigby with `canvas.animate`, or restore Rigby state from a save. For ink hashtag commands (`# show rigby`, `# play ... on rigby`), load `pixi-vn-rigby2d-ink` too. Installation and the required main.ts import are in its setup.md file.
+description: Entry point for @drincs/pixi-vn-rigby2d, the Rigby2D skeletal animation integration for Pixi'VN. Use when a Pixi'VN project needs to install the package, register it in main.ts, load a Rigby2D skeleton/atlas with Assets.load, show a `Rigby` component on the canvas, switch skins, play/queue/sequence animations on tracks, clear tracks, combine Rigby with `canvas.animate`, or restore Rigby state from a save. For ink hashtag commands (`# show rigby`, `# play ... on rigby`), load `pixi-vn-rigby2d-ink` too. Installation and the required main.ts import are in its setup.md file.
 ---
 
 # Pixi'VN Rigby2D
@@ -65,8 +65,8 @@ import { Assets } from "@drincs/pixi-vn/pixi.js";
 await Assets.loadBundle("start"); // or: await Assets.load(["hero-skeleton", "hero-atlas"])
 ```
 
-The constructor **throws** if the skeleton or atlas is not loaded. `await Rigby.load("hero-skeleton",
-"hero-atlas")` is an optional shortcut for `Assets.load([skeleton, atlas])`. When restoring a save,
+The constructor **throws** if the skeleton or atlas is not loaded. `Rigby.load(skeleton, atlas)` is a
+deprecated shortcut for `Assets.load([skeleton, atlas])`: do not use it in new code. When restoring a save,
 the component loads `memory.skeleton`/`memory.atlas` itself, so those aliases must be in the manifest.
 
 ## Showing a Rigby component
@@ -177,8 +177,7 @@ import described in `setup.md`.
 
 - Missing `import "@drincs/pixi-vn-rigby2d"` in `main.ts`: loading a save fails when the package is
   only imported lazily (see `setup.md`).
-- Constructing `Rigby` before the skeleton and atlas are loaded (`Assets.load`/`loadBundle` or
-  `Rigby.load`) throws.
+- Constructing `Rigby` before the skeleton and atlas are loaded (`Assets.load`/`loadBundle`) throws.
 - Always load the skeleton and the atlas together; the atlas asset also contains its page textures.
 - `playSequence` without `trackIndex` uses a new track, not track 0.
 - Animation and skin names are case sensitive and come from the Rigby2D project.

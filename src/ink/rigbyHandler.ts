@@ -12,6 +12,7 @@ import {
 import { Rigby } from "@drincs/pixi-vn-rigby2d";
 import type { RigbyOptions } from "@drincs/pixi-vn-rigby2d";
 import { transitions } from "@drincs/pixi-vn/canvas";
+import { Assets } from "@drincs/pixi-vn/pixi.js";
 import { z } from "zod";
 
 /**
@@ -138,7 +139,7 @@ export function createRigbyHandler(): void {
                 return true;
             }
 
-            await Rigby.load(skeleton, atlas);
+            await Assets.load([skeleton, atlas]);
             const rigby = new Rigby({
                 ...(rest as Partial<RigbyOptions>),
                 skeleton,
