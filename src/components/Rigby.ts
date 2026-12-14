@@ -22,6 +22,7 @@ import {
     setMemoryContainer,
 } from "@drincs/pixi-vn";
 import { timeline, type TimelineStep } from "@drincs/pixi-vn/animejs";
+import { getAtlasAsset, registerRigbyLoaders } from "@/components/rigbyAssets";
 import { type RigbyData, rigbyPixi } from "@drincs/pixi-vn-rigby2d/core";
 import * as PIXI from "@drincs/pixi-vn/pixi.js";
 import type {
@@ -38,8 +39,30 @@ const CANVAS_RIGBY_ID = "Rigby";
 const runtime = rigbyPixi(PIXI as unknown as Parameters<typeof rigbyPixi>[0]);
 const CoreRigby = runtime.RigbySkeleton;
 
+registerRigbyLoaders();
+
 const loadedData = new Map<string, RigbyData>();
 const dataKey = (skeleton: string, atlas: string) => `${skeleton}\n${atlas}`;
+
+/**
+ * Builds (once per pair) the runtime data from the skeleton and atlas loaded with `Assets.load`.
+ * @throws If either asset is not loaded yet.
+ */
+function resolveData(skeleton: string, atlas: string): RigbyData {
+    const key = dataKey(skeleton, atlas);
+    const cached = loadedData.get(key);
+    if (cached) return cached;
+    const skel = PIXI.Assets.get(skeleton);
+    const atlasAsset = getAtlasAsset(atlas);
+    if (!skel || !atlasAsset) {
+        throw new Error(
+            `Rigby2D: "${skeleton}" and "${atlas}" are not loaded. Load them with "await Assets.load([skeleton, atlas])" (or an asset bundle) first.`,
+        );
+    }
+    const data = runtime.parseRigby(skel, atlasAsset.text, atlasAsset.pages);
+    loadedData.set(key, data);
+    return data;
+}
 
 /**
  * Rigby2D skeleton component for Pixi’VN: plays skeletal animations exported from the Rigby2D editor,
@@ -47,13 +70,27 @@ const dataKey = (skeleton: string, atlas: string) => `${skeleton}\n${atlas}`;
  * @example
  * ```ts
  * import { canvas } from "@drincs/pixi-vn";
+ * import { Assets, type AssetsManifest } from "@drincs/pixi-vn/pixi.js";
  * import { Rigby } from "@drincs/pixi-vn-rigby2d";
  *
- * await Rigby.load("assets/hero.skel", "assets/hero.atlas");
+ * export const manifest: AssetsManifest = {
+ *     bundles: [
+ *         {
+ *             name: "start",
+ *             assets: [
+ *                 { alias: "hero-skeleton", src: "assets/hero.skel" },
+ *                 { alias: "hero-atlas", src: "assets/hero.atlas" },
+ *             ],
+ *         },
+ *     ],
+ * };
+ *
+ * await Assets.init({ manifest });
+ * await Assets.loadBundle("start"); // loads the skeleton, the atlas and its page images
  *
  * const hero = new Rigby({
- *     skeleton: "assets/hero.skel",
- *     atlas: "assets/hero.atlas",
+ *     skeleton: "hero-skeleton",
+ *     atlas: "hero-atlas",
  *     animation: "idle",
  * });
  * hero.x = canvas.width / 2;
@@ -71,15 +108,15 @@ export default class Rigby
         AdditionalPositionsExtension
 {
     /**
-     * Loads a skeleton, its atlas and the atlas pages. Call it (and wait for it) before creating a
-     * {@link Rigby} with the same `skeleton` and `atlas`. Loading the same pair again is free.
-     * @param skeleton URL of the `.skel` or `.json` file.
-     * @param atlas URL of the `.atlas` file.
+     * Optional shortcut for `await Assets.load([skeleton, atlas])`. Loading the skeleton (`.skel` or
+     * `.json`) and the atlas (`.atlas`, which also loads its page images) with `Assets.load` or an asset
+     * bundle is enough to create a {@link Rigby}: calling this method is not required.
+     * @param skeleton Asset alias or URL of the `.skel` or `.json` file.
+     * @param atlas Asset alias or URL of the `.atlas` file.
      */
     static async load(skeleton: string, atlas: string): Promise<RigbyData> {
-        const data = await runtime.loadRigby(skeleton, atlas);
-        loadedData.set(dataKey(skeleton, atlas), data);
-        return data;
+        await PIXI.Assets.load([skeleton, atlas]);
+        return resolveData(skeleton, atlas);
     }
 
     /**
@@ -101,12 +138,7 @@ export default class Rigby
             label,
             ...containerOptions
         } = options;
-        const data = loadedData.get(dataKey(skeleton, atlas));
-        if (!data) {
-            throw new Error(
-                `Rigby2D: "${skeleton}" and "${atlas}" are not loaded. Call "await Rigby.load(skeleton, atlas)" first.`,
-            );
-        }
+        const data = resolveData(skeleton, atlas);
         const { anchor, align, percentagePosition, ...restOptions } =
             analizePositionsExtensionProps(containerOptions) || {};
         super(data, {

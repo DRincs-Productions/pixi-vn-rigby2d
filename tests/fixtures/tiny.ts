@@ -58,6 +58,8 @@ export function rigbyTestData() {
                     : new Response(JSON.stringify(skeleton)),
         });
         const { Assets } = await import("@drincs/pixi-vn/pixi.js");
+        // Format detection loads images, which never finish without a browser.
+        await Assets.init({ skipDetections: true });
         const load = Assets.load.bind(Assets);
         Assets.load = ((input: unknown) => {
             if (typeof input === "object" && input && "src" in input)

@@ -35,11 +35,12 @@ Calling it twice registers the commands twice.
 ### Show
 
 ```ink
-# show rigby <alias> skeleton <skeletonUrl> atlas <atlasUrl> [<key> <value> …] [with <transition> [<key> <value> …]]
+# show rigby <alias> skeleton <skeletonAlias> atlas <atlasAlias> [<key> <value> …] [with <transition> [<key> <value> …]]
 ```
 
-- `skeleton` and `atlas` are **required** and are **URLs** (not asset aliases). Without them an error
-  is logged and nothing is shown. The command runs `Rigby.load` itself.
+- `skeleton` and `atlas` are **required** and are the **asset aliases** from the manifest (URLs also work). Without
+  them an error is logged and nothing is shown. The command loads them itself (`Rigby.load`, i.e.
+  `Assets.load`), so a bundle load beforehand is optional.
 - Other properties go to `RigbyOptions`: `xAlign`, `yAlign`, `x`, `y`, `alpha`, `scale`, `skin`,
   `animation`, `loop`, ...
 - Entrance transitions: `dissolve`, `fade`, `movein`, `zoomin`, `pushin`.

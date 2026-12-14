@@ -1,6 +1,6 @@
 import { Rigby } from "@/components";
 import { canvas, RegisteredCanvasComponents } from "@drincs/pixi-vn";
-import { Rectangle, Texture } from "@drincs/pixi-vn/pixi.js";
+import { Assets, Rectangle, Texture } from "@drincs/pixi-vn/pixi.js";
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { rigbyTestData } from "./fixtures/tiny";
 
@@ -11,10 +11,20 @@ beforeAll(async () => {
 const options = { skeleton: "tiny.json", atlas: "tiny.atlas" } as const;
 
 describe("Rigby", () => {
-    test("requires Rigby.load before construction", () => {
+    test("requires the assets to be loaded before construction", () => {
         expect(() => new Rigby({ skeleton: "missing.json", atlas: "missing.atlas" })).toThrow(
             /not loaded/,
         );
+    });
+
+    test("works with Assets.load and manifest aliases, without Rigby.load", async () => {
+        Assets.addBundle("hero", [
+            { alias: "heroSkeleton", src: "assets/hero.json" },
+            { alias: "heroAtlas", src: "assets/hero.atlas" },
+        ]);
+        await Assets.loadBundle("hero");
+        const rigby = new Rigby({ skeleton: "heroSkeleton", atlas: "heroAtlas", autoUpdate: false });
+        expect(rigby.animationNames).toEqual(["idle", "wave"]);
     });
 
     test("plays the initial animation and reports its length", () => {

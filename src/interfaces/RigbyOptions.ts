@@ -5,11 +5,12 @@ export default interface RigbyOptions
     extends Omit<RigbySkeletonOptions, "ticker" | "label" | "skin">,
         Omit<ContainerOptions, "scale" | "label"> {
     /**
-     * URL of the skeleton file (`.skel` or `.json`). It must have been loaded with
-     * {@link Rigby.load} (together with `atlas`) before the component is created.
+     * Asset alias (or URL) of the skeleton file (`.skel` or `.json`). It must have been loaded with
+     * `Assets.load` (or {@link Rigby.load}, a shortcut for it), together with `atlas`, before the
+     * component is created.
      */
     skeleton: string;
-    /** URL of the `.atlas` file. Its pages are loaded from the atlas's folder. */
+    /** Asset alias (or URL) of the `.atlas` file. Its pages are loaded from the atlas's folder. */
     atlas: string;
     /** The skin to use (`null`: the default skin). */
     skin?: string | null;

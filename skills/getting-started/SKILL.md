@@ -39,31 +39,49 @@ is not registered with Pixi'VN and is not saved.
 ## Loading assets
 
 A Rigby2D model needs a **skeleton** (`.skel` or `.json`) and an **atlas** (`.atlas`, whose pages
-are loaded from the atlas's folder). Unlike Spine, they are **URLs loaded with `Rigby.load`**, not
-asset-manifest aliases. Load the pair before constructing `Rigby`:
+are loaded from the atlas's folder). Register them in the project's asset manifest (see
+`pixi-vn-assets`) and load them with the normal `Assets.load` / `Assets.loadBundle`. Importing the
+package registers loaders for `.skel` and `.atlas` (the atlas loader also loads its page images):
 
-```ts
-import { Rigby } from "@drincs/pixi-vn-rigby2d";
+```ts title="assets/manifest.ts"
+import type { AssetsManifest } from "@drincs/pixi-vn/pixi.js";
 
-await Rigby.load("assets/hero.skel", "assets/hero.atlas");
+export const manifest: AssetsManifest = {
+    bundles: [
+        {
+            name: "start",
+            assets: [
+                { alias: "hero-skeleton", src: "assets/hero.skel" },
+                { alias: "hero-atlas", src: "assets/hero.atlas" },
+            ],
+        },
+    ],
+};
 ```
 
-Loading the same pair again is free. The constructor **throws** if the pair was not loaded. When
-restoring a save, the component loads `memory.skeleton`/`memory.atlas` itself, so those URLs must
-still resolve.
+```ts
+import { Assets } from "@drincs/pixi-vn/pixi.js";
+
+await Assets.loadBundle("start"); // or: await Assets.load(["hero-skeleton", "hero-atlas"])
+```
+
+The constructor **throws** if the skeleton or atlas is not loaded. `await Rigby.load("hero-skeleton",
+"hero-atlas")` is an optional shortcut for `Assets.load([skeleton, atlas])`. When restoring a save,
+the component loads `memory.skeleton`/`memory.atlas` itself, so those aliases must be in the manifest.
 
 ## Showing a Rigby component
 
 ```ts title="content/labels/start.label.ts"
 import { canvas, newLabel } from "@drincs/pixi-vn";
+import { Assets } from "@drincs/pixi-vn/pixi.js";
 import { Rigby } from "@drincs/pixi-vn-rigby2d";
 
 export const startLabel = newLabel("start", [
     async () => {
-        await Rigby.load("assets/hero.skel", "assets/hero.atlas");
+        await Assets.loadBundle("start"); // see "Loading assets"
         const hero = new Rigby({
-            skeleton: "assets/hero.skel",
-            atlas: "assets/hero.atlas",
+            skeleton: "hero-skeleton",
+            atlas: "hero-atlas",
             xAlign: 0.5,
             yAlign: 1,
             animation: "idle",
@@ -75,7 +93,7 @@ export const startLabel = newLabel("start", [
 
 `RigbyOptions`:
 
-- `skeleton`, `atlas` (required): URLs already loaded with `Rigby.load`.
+- `skeleton`, `atlas` (required): asset aliases (or URLs) already loaded with `Assets.load`.
 - `skin`: initial skin (`null`: default skin). `animation` / `loop`: initial animation.
 - `timeScale`, `autoUpdate`, `physicsMovement`, `roundPixels`: runtime playback options.
 - `label`, `scale` (number or point), and every Pixi'VN container option, plus the positioning props
@@ -159,7 +177,8 @@ import described in `setup.md`.
 
 - Missing `import "@drincs/pixi-vn-rigby2d"` in `main.ts`: loading a save fails when the package is
   only imported lazily (see `setup.md`).
-- Constructing `Rigby` before `await Rigby.load(skeleton, atlas)` throws.
-- Skeleton/atlas are URLs, not asset aliases: `Assets.load` is not used.
+- Constructing `Rigby` before the skeleton and atlas are loaded (`Assets.load`/`loadBundle` or
+  `Rigby.load`) throws.
+- Always load the skeleton and the atlas together; the atlas asset also contains its page textures.
 - `playSequence` without `trackIndex` uses a new track, not track 0.
 - Animation and skin names are case sensitive and come from the Rigby2D project.

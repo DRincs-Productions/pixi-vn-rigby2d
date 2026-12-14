@@ -26,14 +26,27 @@ Export your character from Rigby2D (*File ▸ Export*): the `.skel` or `.json`, 
 
 ```ts
 import { canvas } from "@drincs/pixi-vn";
+import { Assets, type AssetsManifest } from "@drincs/pixi-vn/pixi.js";
 import { Rigby } from "@drincs/pixi-vn-rigby2d";
 
-// Loads the skeleton, the atlas and the atlas pages (loading the same pair again is free).
-await Rigby.load("assets/hero.skel", "assets/hero.atlas");
+export const manifest: AssetsManifest = {
+    bundles: [
+        {
+            name: "start",
+            assets: [
+                { alias: "hero-skeleton", src: "assets/hero.skel" },
+                { alias: "hero-atlas", src: "assets/hero.atlas" },
+            ],
+        },
+    ],
+};
+
+await Assets.init({ manifest });
+await Assets.loadBundle("start"); // loads the skeleton, the atlas and its page images
 
 const hero = new Rigby({
-    skeleton: "assets/hero.skel",
-    atlas: "assets/hero.atlas",
+    skeleton: "hero-skeleton",
+    atlas: "hero-atlas",
     animation: "idle",
 });
 hero.x = canvas.width / 2;
@@ -42,7 +55,7 @@ hero.y = canvas.height;
 canvas.add("hero", hero);
 ```
 
-`skeleton` and `atlas` are URLs. A `Rigby` can only be created after `Rigby.load` has finished for the same pair, otherwise the constructor throws.
+`skeleton` and `atlas` are asset aliases (or URLs). Loading them with `Assets.load` / `Assets.loadBundle` is enough: the `.skel` and `.atlas` files have their own loaders, and the atlas also loads its page images. A `Rigby` can only be created after both are loaded, otherwise the constructor throws. `await Rigby.load(skeleton, atlas)` is an optional shortcut for `await Assets.load([skeleton, atlas])`.
 
 ## Animations
 
