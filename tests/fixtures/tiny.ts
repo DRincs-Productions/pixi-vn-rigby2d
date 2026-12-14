@@ -62,7 +62,12 @@ export function rigbyTestData() {
         await Assets.init({ skipDetections: true });
         const load = Assets.load.bind(Assets);
         Assets.load = ((input: unknown) => {
-            if (typeof input === "object" && input && "src" in input)
+            if (
+                typeof input === "object" &&
+                input &&
+                "src" in input &&
+                /\.png$/.test(String(input.src))
+            )
                 return Promise.resolve(Texture.WHITE);
             return load(input as never);
         }) as typeof Assets.load;

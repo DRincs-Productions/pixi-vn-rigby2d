@@ -89,8 +89,7 @@ export default class Rigby
      * @param atlas Asset alias or URL of the `.atlas` file.
      */
     static async load(skeleton: string, atlas: string): Promise<RigbyData> {
-        await PIXI.Assets.load([skeleton, atlas]);
-        return runtime.getRigby(skeleton, atlas);
+        return runtime.loadRigby(skeleton, atlas);
     }
 
     /**
